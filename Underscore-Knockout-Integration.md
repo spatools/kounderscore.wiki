@@ -4,17 +4,17 @@ KoUnderscore integrate underscore methods in KnockoutJS observable arrays and al
 
 You must load kounderscore module at least once to integrate it into Knockout's observable arrays.
 
-##### AMD
+###### AMD
 ```javascript
 define(["kounderscore"], function(ko_) { });
 ```
 
-##### CommonJS
+###### CommonJS
 ```javascript
 var ko_ = require("kounderscore");
 ```
 
-##### Consider this observable Array
+###### Consider this observable Array
 ```javascript
 var myObservableArray = ko.observableArray([
     { productId: 1, title: 'My Product 1', price: 10, quantity: 1 },
