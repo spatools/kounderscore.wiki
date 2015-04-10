@@ -1,10 +1,10 @@
-## Introduction
+### Introduction
 
 KoUnderscore can be used in many contexts ; AMD, CommonJS or as a global.
 
-## AMD
+### AMD
 
-### Configure require.js or almond
+#### Configure require.js or almond
 
 ```javascript
 // app/main.js
@@ -17,7 +17,7 @@ require.config({
 });
 ```
 
-### Use KoUnderscore in your view models
+#### Use KoUnderscore in your view models
 
 ```javascript
 // app/viewmodel1.js
@@ -35,9 +35,9 @@ define(["kounderscore"], function(ko_) {
 });
 ```
 
-## CommonJS
+### CommonJS
 
-### Load KoUnderscore
+#### Load KoUnderscore
 
 In order to have access to ko.observableArray underscore methods you should load KoUnderscore before creating ko.observableArray.
 
@@ -45,7 +45,7 @@ In order to have access to ko.observableArray underscore methods you should load
 var ko_ = require("kounderscore");
 ```
 
-### Use it in your own module
+#### Use it in your own module
 
 ```javascript
 var obsArray = ko.observableArray([....]);
@@ -60,9 +60,9 @@ regularArray = customComputedArray .filter(function(item) { ... });
 computedArray = customComputedArray ._filter(function(item) { ... });
 ```
 
-## Global
+### Global
 
-### Include KoUnderscore in its dependencies in your page
+#### Include KoUnderscore in its dependencies in your page
 
 ```html
 <script type="text/javascript" src="path/to/knockout.js"></script>
@@ -70,7 +70,8 @@ computedArray = customComputedArray ._filter(function(item) { ... });
 <script type="text/javascript" src="path/to/kounderscore.js"></script>
 ```
 
-### Use it in your code
+#### Use it in your code
+
 ```html
 <script type="text/javascript">
     var obsArray = ko.observableArray([....]);
