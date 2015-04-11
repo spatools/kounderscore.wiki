@@ -52,7 +52,16 @@ or directly in binding handler
 ```javascript
 define(["kounderscore"], function(ko_) {
     var myComputed = ko.computed(function() { return _.union(obsArray1(), obsArray2()); });
-    ko_.addToSubscribable(myComputed);
+    ko_.addTo(myComputed);
+
+    var filtered = myComputed.filter(function(obj) { /* ... */ });
+});
+```
+
+```javascript
+define(["kounderscore"], function(ko_) {
+    var myComputed = ko.computed(function() { return _.union(obsArray1(), obsArray2()); });
+    ko_.addTo(myComputed);
 
     var filtered = myComputed.filter(function(obj) { /* ... */ });
 });
