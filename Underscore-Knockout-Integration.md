@@ -47,8 +47,20 @@ or directly in binding handler
 <select data-bind="options: myObservableArray._map(function(p) { return p.title; })"></select>
 ```
 
-### Integrate in a subscribable
+### Integrate in any subscribable array
 
+###### By using extenders
+```javascript
+define(["kounderscore"], function(ko_) {
+    var myComputed = ko.computed(function() { 
+        return _.union(obsArray1(), obsArray2()); 
+    }).extend({ underscore: "collection" });
+
+    var filtered = myComputed.filter(function(obj) { /* ... */ });
+});
+```
+
+###### Manually
 ```javascript
 define(["kounderscore"], function(ko_) {
     var myComputed = ko.computed(function() { return _.union(obsArray1(), obsArray2()); });
@@ -58,21 +70,33 @@ define(["kounderscore"], function(ko_) {
 });
 ```
 
+### Integrate in any subscribable object
+
+###### By using extenders
 ```javascript
 define(["kounderscore"], function(ko_) {
-    var myComputed = ko.computed(function() { return _.union(obsArray1(), obsArray2()); });
-    ko_.addTo(myComputed);
+    var myComputed = ko.computed(function() { 
+        return _.union(obsArray1(), obsArray2()); 
+    }).extend({ underscore: "object" });
 
     var filtered = myComputed.filter(function(obj) { /* ... */ });
 });
 ```
 
-### Funny Scenario
+###### Manually
+```javascript
+define(["kounderscore"], function(ko_) {
+    var myComputed = ko.computed(function() { return _.union(obsArray1(), obsArray2()); });
+    ko_.addTo(myComputed, "object");
+
+    var filtered = myComputed.filter(function(obj) { /* ... */ });
+});
+```
+
+### Recursivity
 ```javascript
 define(["kounderscore"], function(ko_) {
     var myComputed = myObservableArray._map(function(obj) { return obj.title; });
-    ko_..addToSubscribable(myComputed);
-
     var filtered = myComputed._filter(function(obj) { /* ... */ });
 
     // when myObservableArray value change, both myComputed and filtered value will be updated !!
